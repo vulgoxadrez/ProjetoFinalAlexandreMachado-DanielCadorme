@@ -1,0 +1,5 @@
+.app { max-width: 600px; margin: 2rem auto; font-family: sans-serif; }
+.item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+.erro { color: crimson; }
+ul { list-style: none; padding: 0; }
+form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
