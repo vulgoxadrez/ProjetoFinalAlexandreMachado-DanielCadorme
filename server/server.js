@@ -16,12 +16,31 @@ function save() {
   fs.writeFileSync("./filmes.json", JSON.stringify(filmes, null, 2));
 }
 
-// Quando alguém pede /api/filmes, responde com a lista
 app.get("/api/filmes", (req, res) => {
   res.json(filmes);
 });
 
-// Liga a cozinha
+app.post("/api/filmes", (req, res) => {
+  const { name, genre, rating } = req.body;
+
+  if (!name || !name.trim()) {
+    return res.status(400).json({ error: "O nome é obrigatório" });
+  }
+  if (!genre) {
+    return res.status(400).json({ error: "O género é obrigatório" });
+  }
+  if (typeof rating !== "number" || isNaN(rating) || rating < 0) {
+    return res.status(400).json({ error: "A avaliação tem de ser um número maior ou igual a 0" });
+  }
+
+  const maxId = filmes.length ? Math.max(...filmes.map((f) => f.id)) : 0;
+  const novo = { id: maxId + 1, name: name.trim(), genre, rating };
+
+  filmes.push(novo);
+  save();
+  res.status(201).json(novo);
+});
+
 app.listen(PORT, () => {
   console.log(`Server a correr em http://localhost:${PORT}`);
 });
