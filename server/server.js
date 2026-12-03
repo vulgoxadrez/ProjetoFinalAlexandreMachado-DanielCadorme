@@ -41,6 +41,19 @@ app.post("/api/filmes", (req, res) => {
   res.status(201).json(novo);
 });
 
+app.delete("/api/filmes/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = filmes.findIndex((f) => f.id === id);
+
+  if (index === -1) {
+    return res.status(404).json({ error: `O filme com id ${req.params.id} não existe` });
+  }
+
+  filmes.splice(index, 1);
+  save();
+  res.status(204).end();
+});
+
 app.listen(PORT, () => {
   console.log(`Server a correr em http://localhost:${PORT}`);
 });
