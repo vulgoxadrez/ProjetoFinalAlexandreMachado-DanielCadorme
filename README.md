@@ -8,7 +8,7 @@ Alunos: Alexandre Machado e Daniel Cadorme.
 
 | Aluno | Feature |
 |-------|---------|
-| Alexandre Machado | Base do server (GET), **Feature A – Acrescentar** (`POST /api/filmes` + `Formulario.jsx`) |
+| Alexandre Machado | Base do server (GET), base do client, **Feature A – Acrescentar** (`POST /api/filmes` + `Formulario.jsx`) |
 | Daniel Cadorme | **Feature B – Explorar e apagar** (`DELETE /api/filmes/:id`, botão «Apagar» no `Item.jsx`, filtro por género, pesquisa pelo nome, «A mostrar X de Y») |
 
 ## Como pôr a app a correr
@@ -66,18 +66,24 @@ se o server responder com erro, a mensagem do 400 aparece junto ao formulário, 
 passa para o `App.jsx` através da prop `onAdd` e entra logo na lista. O botão fica desligado enquanto envia, o que evita filmes repetidos.
 Mudava: o `genre` só é verificado se existe; podia também verificar se é um dos géneros da lista do select.
 
-**Alexandre sobre a Feature B (Daniel):** _(a escrever pelo Alexandre)_
+**Alexandre sobre a Feature B (Daniel):** a rota `DELETE /api/filmes/:id` lê o id do URL e procura o filme na lista;
+se não existir, responde `404` com `{ error }`, e se existir tira-o, chama `save()` e responde `204`.
+No client, o botão «Apagar» do `Item.jsx` chama a prop `onDelete` com o id, e o `App.jsx` faz o `fetch` com `DELETE`.
+O filtro por género e a pesquisa por nome calculam uma lista de filmes visíveis a partir da lista completa,
+e o «A mostrar X de Y» compara o tamanho das duas.
+Bem feito: [ESCREVE UMA COISA QUE VEJAS MESMO NO CÓDIGO DELE].
+Mudava: [ESCREVE UMA COISA QUE MUDASSES DE VERDADE].
 
 ## Registo da semana
 
 | Dia | Quem | O quê | Bloqueios / como resolvemos |
 |-----|------|-------|------------------------------|
-| 26/11 | Alexandre + Daniel | Tema, repositório e contrato da API; server com `GET /api/filmes` | Os primeiros commits saíram com nome e email diferentes porque faltava o `git config` no PC da escola; resolvemos com o `git config` da página 2. Ficaram ficheiros a mais na raiz (`Read.me` vazio e um `package-lock.json`), que apagámos |
-| 02/12 | Alexandre | `POST /api/filmes` com validação; base do client (`Item.jsx`, fetch do GET) | — |
+| 26/11 | Alexandre | Tema, repositório e contrato da API; server com `GET /api/filmes` | O Git ficou iniciado dentro da pasta `client` e o projeto foi para o GitHub incompleto; movi o Git para a raiz e apaguei ficheiros a mais (`Read.me` e um `package-lock.json`) |
+| 02/12 | Alexandre | `POST /api/filmes` com validação; base do client (`Item.jsx`, fetch do GET) | Tinha descarregado o projeto em ZIP e os commits não funcionavam; passei a clonar o repositório |
+| 03/12 | Alexandre | `Formulario.jsx` e ligação ao `App.jsx` | — |
 | 03/12 | Daniel | `DELETE /api/filmes/:id` (204/404), botão «Apagar» com `onDelete`, filtro, pesquisa e «A mostrar X de Y» | Testámos o 404 com a app aberta em dois separadores |
 
 ## Uso de IA
 
 - Daniel: Usei IA (Claude) para me ajudar a escrever o código da Feature B e o README; revi e testei o código para o conseguir explicar.
-- Alexandre: _(a escrever pelo Alexandre)_
-
+- Alexandre: Usei IA (Claude) para aprender, Express e React, para gerar a primeira versão do código do server (GET e POST),para resolver erros que foram aparecendo.
