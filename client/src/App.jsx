@@ -7,6 +7,7 @@ function App() {
   const [filmes, setFilmes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
+  const [erroApagar, setErroApagar] = useState("");
 
   useEffect(() => {
     async function carregar() {
@@ -23,16 +24,32 @@ function App() {
     carregar();
   }, []);
 
+  // Só tira o filme da lista depois de o server confirmar (204)
+  async function apagar(id) {
+    setErroApagar("");
+    try {
+      const res = await fetch(`${API}/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data.error);
+      }
+      setFilmes((atuais) => atuais.filter((f) => f.id !== id));
+    } catch (e) {
+      setErroApagar(e.message || "Não foi possível apagar o filme.");
+    }
+  }
+
   return (
     <div className="app">
       <h1>🎬 Filmes mais bem avaliados</h1>
 
       {loading && <p>A carregar...</p>}
       {erro && <p className="erro">{erro}</p>}
+      {erroApagar && <p className="erro">{erroApagar}</p>}
 
       <ul>
         {filmes.map((f) => (
-          <Item key={f.id} filme={f} />
+          <Item key={f.id} filme={f} onDelete={apagar} />
         ))}
       </ul>
     </div>
