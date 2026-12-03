@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Item from "./Item";
+import Formulario from "./Formulario";
 import { API, GENEROS } from "./config";
 import "./App.css";
 
@@ -40,6 +41,10 @@ function App() {
     }
   }
 
+  function adicionar(novo) {
+    setFilmes((atuais) => [...atuais, novo]);
+  }
+
   const visiveis = filmes.filter(
     (f) =>
       (filtroGenero === "" || f.genre === filtroGenero) &&
@@ -49,6 +54,8 @@ function App() {
   return (
     <div className="app">
       <h1>🎬 Filmes mais bem avaliados</h1>
+
+      <Formulario onAdd={adicionar} />
 
       {loading && <p>A carregar...</p>}
       {erro && <p className="erro">{erro}</p>}
