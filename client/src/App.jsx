@@ -26,7 +26,6 @@ function App() {
     carregar();
   }, []);
 
-  // Só tira o filme da lista depois de o server confirmar (204)
   async function apagar(id) {
     setErroApagar("");
     try {
