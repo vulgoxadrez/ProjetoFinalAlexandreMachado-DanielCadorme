@@ -61,6 +61,9 @@ Os `id` são gerados pelo server (maior id existente + 1).
 valida cada campo e, se algum falhar, responde logo `400` com `{ error }` sem gravar nada. Se estiver tudo bem,
 calcula o id novo (maior id + 1), junta o filme à lista, chama `save()` e responde `201` com o filme criado.
 Bem feito: o nome é guardado com `trim()`, por isso um nome só com espaços também é recusado.
+No client, o `Formulario.jsx` tem os três campos controlados por `useState` e, ao submeter, faz o `fetch` com `POST`;
+se o server responder com erro, a mensagem do 400 aparece junto ao formulário, e se correr bem o filme novo
+passa para o `App.jsx` através da prop `onAdd` e entra logo na lista. O botão fica desligado enquanto envia, o que evita filmes repetidos.
 Mudava: o `genre` só é verificado se existe; podia também verificar se é um dos géneros da lista do select.
 
 **Alexandre sobre a Feature B (Daniel):** _(a escrever pelo Alexandre)_
@@ -69,8 +72,8 @@ Mudava: o `genre` só é verificado se existe; podia também verificar se é um 
 
 | Dia | Quem | O quê | Bloqueios / como resolvemos |
 |-----|------|-------|------------------------------|
-| 26/11 | Alexandre + Daniel | Tema, repositório e contrato da API; server com `GET /api/filmes` | |
-| 02/12 | Alexandre | `POST /api/filmes` com validação; base do client (`Item.jsx`, fetch do GET) | |
+| 26/11 | Alexandre + Daniel | Tema, repositório e contrato da API; server com `GET /api/filmes` | Os primeiros commits saíram com nome e email diferentes porque faltava o `git config` no PC da escola; resolvemos com o `git config` da página 2. Ficaram ficheiros a mais na raiz (`Read.me` vazio e um `package-lock.json`), que apagámos |
+| 02/12 | Alexandre | `POST /api/filmes` com validação; base do client (`Item.jsx`, fetch do GET) | — |
 | 03/12 | Daniel | `DELETE /api/filmes/:id` (204/404), botão «Apagar» com `onDelete`, filtro, pesquisa e «A mostrar X de Y» | Testámos o 404 com a app aberta em dois separadores |
 
 ## Uso de IA
