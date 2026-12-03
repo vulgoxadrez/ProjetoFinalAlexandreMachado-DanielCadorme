@@ -2,4 +2,4 @@
 .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
 .erro { color: crimson; }
 ul { list-style: none; padding: 0; }
-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }.filtros { display: flex; gap: 8px; margin-bottom: 0.5rem; }

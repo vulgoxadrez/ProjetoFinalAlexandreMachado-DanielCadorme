@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import Item from "./Item";
-import { API } from "./config";
+import { API, GENEROS } from "./config";
 import "./App.css";
 
 function App() {
@@ -8,6 +8,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
   const [erroApagar, setErroApagar] = useState("");
+  const [filtroGenero, setFiltroGenero] = useState("");
+  const [pesquisa, setPesquisa] = useState("");
 
   useEffect(() => {
     async function carregar() {
@@ -39,6 +41,12 @@ function App() {
     }
   }
 
+  const visiveis = filmes.filter(
+    (f) =>
+      (filtroGenero === "" || f.genre === filtroGenero) &&
+      f.name.toLowerCase().includes(pesquisa.trim().toLowerCase())
+  );
+
   return (
     <div className="app">
       <h1>🎬 Filmes mais bem avaliados</h1>
@@ -47,8 +55,29 @@ function App() {
       {erro && <p className="erro">{erro}</p>}
       {erroApagar && <p className="erro">{erroApagar}</p>}
 
+      <div className="filtros">
+        <input
+          type="text"
+          placeholder="Pesquisar pelo nome..."
+          value={pesquisa}
+          onChange={(e) => setPesquisa(e.target.value)}
+        />
+        <select value={filtroGenero} onChange={(e) => setFiltroGenero(e.target.value)}>
+          <option value="">Todos os géneros</option>
+          {GENEROS.map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <p>
+        A mostrar {visiveis.length} de {filmes.length}
+      </p>
+
       <ul>
-        {filmes.map((f) => (
+        {visiveis.map((f) => (
           <Item key={f.id} filme={f} onDelete={apagar} />
         ))}
       </ul>
