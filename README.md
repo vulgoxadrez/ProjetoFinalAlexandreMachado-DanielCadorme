@@ -71,9 +71,8 @@ se não existir, responde `404` com `{ error }`, e se existir tira-o, chama `sav
 No client, o botão «Apagar» do `Item.jsx` chama a prop `onDelete` com o id, e o `App.jsx` faz o `fetch` com `DELETE`.
 O filtro por género e a pesquisa por nome calculam uma lista de filmes visíveis a partir da lista completa,
 e o «A mostrar X de Y» compara o tamanho das duas.
-Bem feito: [ESCREVE UMA COISA QUE VEJAS MESMO NO CÓDIGO DELE].
-Mudava: [ESCREVE UMA COISA QUE MUDASSES DE VERDADE].
-
+Bem feito: o filme só sai da lista depois de o server responder 204, por isso se o server falhar o filme não desaparece por engano; e no erro 404 aparece a mensagem que vem do server, o que se vê bem ao apagar o mesmo filme em dois separadores.
+Mudava: a mensagem de erro de apagar fica no ecrã mesmo depois de mudar o filtro ou a pesquisa; limpava-a quando o utilizador mexe nos filtros.
 ## Registo da semana
 
 | Dia | Quem | O quê | Bloqueios / como resolvemos |
